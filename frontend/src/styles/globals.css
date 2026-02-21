@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #000000;
+  color: #f0ece4;
+  font-family: 'DM Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom gold cursor on desktop */
+@media (pointer: fine) {
+  * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23c9a96e' /%3E%3Ccircle cx='10' cy='10' r='8' stroke='%23c9a96e' stroke-width='1' fill='none' /%3E%3C/svg%3E") 10 10, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input[type="submit"],
+  select {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6' fill='%23c9a96e' /%3E%3Ccircle cx='12' cy='12' r='10' stroke='%23c9a96e' stroke-width='1.5' fill='none' /%3E%3C/svg%3E") 12 12, pointer;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9a96e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8944f;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(201, 169, 110, 0.3);
+  color: #f0ece4;
+}
+
+/* Focus styles */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 1px solid #c9a96e;
+  outline-offset: 2px;
+}
+
+/* Heading font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-black font-mono text-sm tracking-widest uppercase px-8 py-4
+           border border-gold transition-all duration-300
+           hover:bg-transparent hover:text-gold;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-gold font-mono text-sm tracking-widest uppercase px-8 py-4
+           border border-gold transition-all duration-300
+           hover:bg-gold hover:text-black;
+  }
+
+  .card-dark {
+    @apply bg-black border border-gold/20 p-6 md:p-8;
+  }
+
+  .input-field {
+    @apply w-full bg-black border border-gold/30 text-cream font-mono text-sm
+           px-4 py-3 placeholder:text-muted-grey focus:border-gold
+           transition-colors duration-300;
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-24 py-16 md:py-24;
+  }
+
+  .gold-gradient-text {
+    @apply bg-gradient-to-r from-gold via-[#e0c88a] to-gold bg-clip-text text-transparent;
+  }
+}
